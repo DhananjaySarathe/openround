@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T02:54:00.000Z",
+  "title": "Design System: OpenRound",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-primary": {
+        "role": "primary",
+        "displayName": "Cobalt Ink",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "daylight-canvas": {
+        "role": "neutral",
+        "displayName": "Daylight Canvas",
+        "canonical": "#f7f9fc",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#94a3b8", "#dde4ee", "#f1f5f9", "#f7f9fc"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Screen and scorecard titles." },
+      "title": { "displayName": "Title", "purpose": "Section and panel headers." },
+      "body": { "displayName": "Body", "purpose": "Problem briefs, spoken captions, and rubric prose." },
+      "label": { "displayName": "Code & Measurement", "purpose": "Filenames, CLI commands, timers, and scores." }
+    },
+    "shadows": [
+      {
+        "name": "panel-rest",
+        "value": "0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)",
+        "purpose": "Subtle structural lift on top-level white panels over daylight canvas."
+      },
+      {
+        "name": "modal-elevated",
+        "value": "0 10px 28px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.05)",
+        "purpose": "Active grading dialog overlay."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-operate",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Crisp 150ms control state feedback."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Cobalt Ink button for starting interviews and submitting for grading.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Start 30-Min Live Interview</button>",
+      "css": ".ds-btn-primary { background: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 150ms ease; } .ds-btn-primary:hover { background: #1e40af; } .ds-btn-primary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Control Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Daylight secondary button for navigation, copying commands, and system re-checks.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Re-Check System</button>",
+      "css": ".ds-btn-secondary { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-btn-secondary:hover { background: #f8fafc; color: #0f172a; } .ds-btn-secondary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-default",
+      "description": "Accessible daylight input for custom languages and interview topics.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"FastAPI async race bugs\" aria-label=\"Topic focus\" />",
+      "css": ".ds-input { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 14px; font-size: 14px; width: 280px; } .ds-input::placeholder { color: #64748b; } .ds-input:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15); }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "chip-ready",
+      "description": "High-contrast semantic pill indicating subscription CLI or test suite readiness.",
+      "html": "<span class=\"ds-chip-ready\">Ready • Zero API Credits</span>",
+      "css": ".ds-chip-ready { display: inline-flex; align-items: center; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; border-radius: 9999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }"
+    },
+    {
+      "name": "Divided Workspace Panel",
+      "kind": "card",
+      "refersTo": "surface-panel",
+      "description": "Flat architectural white surface separated internally by 1px hairlines.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-panel-row\"><strong>Claude Code CLI (Subscription)</strong></div><div class=\"ds-panel-row\">Signed in via Claude subscription OAuth • Zero extra API charges</div></div>",
+      "css": ".ds-panel { background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); overflow: hidden; max-width: 420px; } .ds-panel-row { padding: 14px 18px; font-size: 13px; color: #334155; } .ds-panel-row + .ds-panel-row { border-top: 1px solid #e2e8f0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daylight Engineering Desk",
+    "overview": "OpenRound is built for focused technical thinking under timed interview pressure in daytime dorm rooms, libraries, and home desks. Every surface—from session configuration to the multi-file CodeMirror 6 workspace, test runner console, and live 1-on-1 camera call rail—shares one calm, high-contrast daylight visual language.",
+    "keyCharacteristics": [
+      "Unified daylight palette across app shell, code editor, test output, and video call tiles.",
+      "WCAG AA+ contrast floor (>= 4.5:1 on all labels, placeholders, and code tokens).",
+      "Structural hairline divisions (divide-y / divide-x) instead of nested card containers.",
+      "Tabular numerals (font-variant-numeric: tabular-nums) on timers, scores, and execution metrics."
+    ],
+    "rules": [
+      {
+        "name": "The Zero-Dark-Island Rule",
+        "body": "Code editors, test consoles, and inactive camera stages stay in the daylight palette (#ffffff and #f1f5f9), never dropping into black islands on a light page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Functional Color Rule",
+        "body": "Saturated color appears only on primary actions, active selections, and live operational states (mic active, test pass/fail, timer urgency).",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Monospace Rule",
+        "body": "Monospace is used only for source code, filenames, terminal commands, and numeric measurements—never as decorative tech styling on prose labels.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep every surface—including the CodeMirror editor and test runner console—in the high-contrast daylight palette.",
+      "Do divide related sections inside a panel with 1px hairlines rather than wrapping cards inside cards.",
+      "Do apply tabular-nums to countdown timers, scores, and latency readouts."
+    ],
+    "donts": [
+      "Don't place kicker or eyebrow badges above headings.",
+      "Don't use dark themes, neon-on-black borders, gradient text, or decorative monospace labels.",
+      "Don't render the AI Interviewer as a text-chat window; keep the live spoken call stage primary."
+    ]
+  }
+}
